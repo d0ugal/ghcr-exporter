@@ -5,6 +5,17 @@ All notable changes to ghcr-exporter will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.13.78](https://github.com/d0ugal/ghcr-exporter/compare/v2.13.77...v2.13.78) (2026-12-03)
+
+
+### Bug Fixes
+
+* Update google.golang.org/genproto/googleapis/api digest to 22e8acf ([ca746b8](https://github.com/d0ugal/ghcr-exporter/commit/ca746b8b22d0c6244d112502c65144864f64c561))
+* Update google.golang.org/genproto/googleapis/api digest to 28d205f ([1b47b1e](https://github.com/d0ugal/ghcr-exporter/commit/1b47b1e6c2dc311f8b3851faa3edf04652a59054))
+* Update google.golang.org/genproto/googleapis/rpc digest to 22e8acf ([343e8c8](https://github.com/d0ugal/ghcr-exporter/commit/343e8c802447d8a41b712e5b8e8941dd4362b4d1))
+* Update google.golang.org/genproto/googleapis/rpc digest to 28d205f ([a8201ba](https://github.com/d0ugal/ghcr-exporter/commit/a8201ba4e3bbc4d8d99350109e10c2396d0c198c))
+* Update google.golang.org/genproto/googleapis/rpc digest to 828f6ef ([6acfc33](https://github.com/d0ugal/ghcr-exporter/commit/6acfc33c19a0e7c3080bf63510fc3599838f2891))
+
 ## [2.13.77](https://github.com/d0ugal/ghcr-exporter/compare/v2.13.76...v2.13.77) (2026-12-01)
 
 
