@@ -5,6 +5,14 @@ All notable changes to ghcr-exporter will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.13.79](https://github.com/d0ugal/ghcr-exporter/compare/v2.13.78...v2.13.79) (2026-12-05)
+
+
+### Bug Fixes
+
+* Update module golang.org/x/crypto to v0.60.0 ([7d75efa](https://github.com/d0ugal/ghcr-exporter/commit/7d75efa12b39b21a72fb33914960fc168ba90896))
+* Update opentelemetry-go monorepo to v1.48.0 ([79429b4](https://github.com/d0ugal/ghcr-exporter/commit/79429b484058ba47351e298ec58ef13ee427302f))
+
 ## [2.13.78](https://github.com/d0ugal/ghcr-exporter/compare/v2.13.77...v2.13.78) (2026-12-03)
 
 
