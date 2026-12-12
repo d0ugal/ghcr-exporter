@@ -5,6 +5,23 @@ All notable changes to ghcr-exporter will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.13.80](https://github.com/d0ugal/ghcr-exporter/compare/v2.13.79...v2.13.80) (2026-12-12)
+
+
+### Bug Fixes
+
+* Update go toolchain directive to v1.27.5 ([408bb90](https://github.com/d0ugal/ghcr-exporter/commit/408bb90067e1d8fdae4385db5c5ba8a16bae5fb3))
+* Update google.golang.org/genproto/googleapis/api digest to ec42e8b ([e790a30](https://github.com/d0ugal/ghcr-exporter/commit/e790a30184bd58b5d21ae07ba7f0c52a3ef16ae8))
+* Update google.golang.org/genproto/googleapis/rpc digest to ec42e8b ([33e5cf8](https://github.com/d0ugal/ghcr-exporter/commit/33e5cf817147294dd96a166826a94914a2162026))
+* Update module github.com/bytedance/sonic to v1.16.0 ([06d77cc](https://github.com/d0ugal/ghcr-exporter/commit/06d77ccbf033475722ce1df19b8c23525e7948a0))
+* Update module go.mongodb.org/mongo-driver/v2 to v2.11.0 ([0155e8b](https://github.com/d0ugal/ghcr-exporter/commit/0155e8bc8e346f3befa51a0767b255c7badb5b8e))
+* Update module go.opentelemetry.io/proto/otlp to v1.12.0 ([033ce8d](https://github.com/d0ugal/ghcr-exporter/commit/033ce8dbc6d3f7d6fc0413f6456919ebf28ab4f9))
+* Update module golang.org/x/arch to v0.34.0 ([1e30b74](https://github.com/d0ugal/ghcr-exporter/commit/1e30b742389fbe84c5c23b0ec98ea2e6f9d03a97))
+* Update module golang.org/x/crypto to v0.61.0 ([a7c2a18](https://github.com/d0ugal/ghcr-exporter/commit/a7c2a18d31daa19aa6d2806edb6dc0d6dbc06b62))
+* Update module golang.org/x/net to v0.64.0 ([171fd7a](https://github.com/d0ugal/ghcr-exporter/commit/171fd7aeff55053f0ae7f50a8657f4e8edcc2835))
+* Update module golang.org/x/net to v0.65.0 ([9e672ea](https://github.com/d0ugal/ghcr-exporter/commit/9e672ea81f8cc23c08e0cebd9b2db9938128a624))
+* Update module google.golang.org/grpc to v1.85.1 ([162f810](https://github.com/d0ugal/ghcr-exporter/commit/162f81050c52ffaa7cf762a1ba2716d72907c21a))
+
 ## [2.13.79](https://github.com/d0ugal/ghcr-exporter/compare/v2.13.78...v2.13.79) (2026-12-08)
 
 
