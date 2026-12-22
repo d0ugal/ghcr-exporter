@@ -6,16 +6,16 @@ A Prometheus exporter for GitHub Container Registry (GHCR) metrics.
 
 ## Metrics
 
-### Package Information
-- `ghcr_exporter_info` - Information about the exporter
-- `ghcr_package_version_count` - Total number of versions for a package
-- `ghcr_package_downloads` - **Actual download count** scraped from package pages
-- `ghcr_package_last_published_timestamp` - Last published timestamp
-
-### Collection Metrics
-- `ghcr_collection_duration_seconds` - Collection duration
-- `ghcr_collection_success_total` - Successful collections
-- `ghcr_collection_failed_total` - Failed collections
+| Metric | Type | Labels | Description |
+| --- | --- | --- | --- |
+| `ghcr_package_versions` | gauge | `owner`, `repo` | Total number of versions for a GHCR package |
+| `ghcr_package_downloads` | gauge | `owner`, `repo` | Total number of downloads for a GHCR package (scraped from package page) |
+| `ghcr_package_last_published_timestamp` | gauge | `owner`, `repo` | Timestamp of the last published version for a GHCR package |
+| `ghcr_collection_failed_total` | counter | `repo`, `interval` | Total number of failed GHCR data collection attempts |
+| `ghcr_collection_success_total` | counter | `repo`, `interval` | Total number of successful GHCR data collection attempts |
+| `ghcr_collection_interval_seconds` | gauge | `repo`, `interval` | Collection interval in seconds for GHCR data |
+| `ghcr_collection_duration_seconds` | gauge | `repo`, `interval` | Duration of the last GHCR data collection in seconds |
+| `ghcr_collection_timestamp` | gauge | `repo`, `interval` | Unix timestamp of the last GHCR data collection |
 
 ### Endpoints
 - `GET /`: HTML dashboard with service status and metrics information
