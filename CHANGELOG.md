@@ -5,6 +5,22 @@ All notable changes to ghcr-exporter will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.13.81](https://github.com/d0ugal/ghcr-exporter/compare/v2.13.80...v2.13.81) (2026-12-22)
+
+
+### Bug Fixes
+
+* Update google.golang.org/genproto/googleapis/api digest to 5f09e1c ([b85cc79](https://github.com/d0ugal/ghcr-exporter/commit/b85cc79f83687b253912f04e421569e737106329))
+* Update google.golang.org/genproto/googleapis/api digest to 6871568 ([d8e6c5c](https://github.com/d0ugal/ghcr-exporter/commit/d8e6c5c588e29770f9cc5cff70a3c3c14d21940e))
+* Update google.golang.org/genproto/googleapis/rpc digest to 5f09e1c ([59d262d](https://github.com/d0ugal/ghcr-exporter/commit/59d262df58623e2f2e30801bec0d5368a411d2cc))
+* Update google.golang.org/genproto/googleapis/rpc digest to 6871568 ([34b23f8](https://github.com/d0ugal/ghcr-exporter/commit/34b23f83ec5525ab37ed9c592accc2ef2abf7368))
+* Update module github.com/cenkalti/backoff/v7 to v7.1.0 ([a606635](https://github.com/d0ugal/ghcr-exporter/commit/a60663566e68208fc33701cc63f06d6d42f1a2a5))
+* Update module github.com/gabriel-vasile/mimetype to v1.4.17 ([19a9b2e](https://github.com/d0ugal/ghcr-exporter/commit/19a9b2edfa9d7fdf6a549e8f4ccc85879e30b4d2))
+* Update module github.com/grpc-ecosystem/grpc-gateway/v2 to v2.35.0 ([efd71f4](https://github.com/d0ugal/ghcr-exporter/commit/efd71f4f9840ccb94af2252abc61018af6d37654))
+* Update module github.com/klauspost/compress to v1.21.0 ([cf0538f](https://github.com/d0ugal/ghcr-exporter/commit/cf0538fe31c541448554c96b32fe4791c7429c01))
+* Update module github.com/quic-go/quic-go to v0.67.0 ([9135835](https://github.com/d0ugal/ghcr-exporter/commit/9135835da96fa9374ddb890346f3643b9e601c92))
+* Update module golang.org/x/crypto to v0.62.0 ([b058dc8](https://github.com/d0ugal/ghcr-exporter/commit/b058dc8a92ddc1f6f7cbd9be34485eb0dbd6903e))
+
 ## [2.13.80](https://github.com/d0ugal/ghcr-exporter/compare/v2.13.79...v2.13.80) (2026-12-13)
 
 
