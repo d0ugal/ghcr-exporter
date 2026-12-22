@@ -141,6 +141,12 @@ scrape_configs:
 
 The `ghcr_package_downloads` metric provides **actual download counts** by scraping the package page HTML, which matches what you see on GitHub (e.g., "Total Downloads 176K"). This is different from version count, which only represents the number of different versions/tags available.
 
+## Grafana Dashboard
+
+![GHCR Exporter dashboard](dashboards/ghcr-exporter.png)
+
+An example dashboard is in [`dashboards/ghcr-exporter.json`](dashboards/ghcr-exporter.json). In Grafana, go to **Dashboards > New > Import**, upload the file and choose your Prometheus-compatible data source. The `job` variable is filled in from your scrape configuration.
+
 ## Development
 
 ### Building
