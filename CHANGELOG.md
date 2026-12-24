@@ -5,6 +5,16 @@ All notable changes to ghcr-exporter will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.13.82](https://github.com/d0ugal/ghcr-exporter/compare/v2.13.81...v2.13.82) (2026-12-24)
+
+
+### Bug Fixes
+
+* Update module github.com/cenkalti/backoff/v7 to v7.1.1 ([cd8aa93](https://github.com/d0ugal/ghcr-exporter/commit/cd8aa93ec7c9e89e10127ae811e5396c4a10138e))
+* Update module github.com/grafana/pyroscope-go/godeltaprof to v0.1.13 ([adb13fe](https://github.com/d0ugal/ghcr-exporter/commit/adb13fedeb244de06974c4c5742219a45c11102d))
+* Update module github.com/pandatix/go-abnf to v0.6.0 ([e899178](https://github.com/d0ugal/ghcr-exporter/commit/e8991789ffbc0fc4ed307782e1108fd48392ce2a))
+* Update module github.com/prometheus/common to v0.75.0 ([6691faa](https://github.com/d0ugal/ghcr-exporter/commit/6691faa603de31db7f0ba115919865fa94b21494))
+
 ## [2.13.81](https://github.com/d0ugal/ghcr-exporter/compare/v2.13.80...v2.13.81) (2026-12-22)
 
 
