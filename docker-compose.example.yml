@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   ghcr-exporter:
-    image: ghcr.io/d0ugal/ghcr-exporter:v2.13.82@sha256:86781c503ee9006069dd16ae10053cfe3a3de1b42ba26a92035b1438cd1d5498
+    image: ghcr.io/d0ugal/ghcr-exporter:v2.13.83@sha256:4b0f0bbde321820e163f88868c4d362645be0057a8a1cb7bc8d72dcd7ebf96e4
     container_name: ghcr-exporter
     ports:
       - "8080:8080"
