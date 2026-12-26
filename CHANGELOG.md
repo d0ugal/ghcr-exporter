@@ -5,6 +5,15 @@ All notable changes to ghcr-exporter will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.13.83](https://github.com/d0ugal/ghcr-exporter/compare/v2.13.82...v2.13.83) (2026-12-26)
+
+
+### Bug Fixes
+
+* Update module github.com/bytedance/gopkg to v0.2.0 ([0fd0fb4](https://github.com/d0ugal/ghcr-exporter/commit/0fd0fb43903b36b80e72e1ccbab25ff78bc94bc8))
+* Update module github.com/cenkalti/backoff/v7 to v7.1.3 ([1014232](https://github.com/d0ugal/ghcr-exporter/commit/1014232e8155ebb7d2f9d004a33d60af68df52a9))
+* Update module github.com/gin-gonic/gin to v1.13.0 ([72d28ed](https://github.com/d0ugal/ghcr-exporter/commit/72d28edec6598460bfb2b64e97c17f47b12b6045))
+
 ## [2.13.82](https://github.com/d0ugal/ghcr-exporter/compare/v2.13.81...v2.13.82) (2026-12-24)
 
 
