@@ -5,6 +5,13 @@ All notable changes to ghcr-exporter will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.13.84](https://github.com/d0ugal/ghcr-exporter/compare/v2.13.83...v2.13.84) (2026-12-28)
+
+
+### Bug Fixes
+
+* Update module github.com/cenkalti/backoff/v7 to v7.1.5 ([9e47a9f](https://github.com/d0ugal/ghcr-exporter/commit/9e47a9f147d9d12d0084763c8f01789de1c841ac))
+
 ## [2.13.83](https://github.com/d0ugal/ghcr-exporter/compare/v2.13.82...v2.13.83) (2026-12-26)
 
 
