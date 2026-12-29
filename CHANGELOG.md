@@ -5,6 +5,13 @@ All notable changes to ghcr-exporter will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.13.85](https://github.com/d0ugal/ghcr-exporter/compare/v2.13.84...v2.13.85) (2026-12-29)
+
+
+### Bug Fixes
+
+* Update module github.com/d0ugal/promexporter to v1.14.79 ([4d31e3a](https://github.com/d0ugal/ghcr-exporter/commit/4d31e3a8d70a76739a43523418b66456118f429e))
+
 ## [2.13.84](https://github.com/d0ugal/ghcr-exporter/compare/v2.13.83...v2.13.84) (2026-12-28)
 
 
