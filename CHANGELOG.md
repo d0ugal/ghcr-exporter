@@ -5,6 +5,15 @@ All notable changes to ghcr-exporter will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.13.86](https://github.com/d0ugal/ghcr-exporter/compare/v2.13.85...v2.13.86) (2026-12-31)
+
+
+### Bug Fixes
+
+* Update module github.com/cloudwego/base64x to v0.1.8 ([7ea5ec6](https://github.com/d0ugal/ghcr-exporter/commit/7ea5ec65bd9dae6b346f44044ba90bc24495703c))
+* Update module github.com/d0ugal/promexporter to v1.14.80 ([b070a6d](https://github.com/d0ugal/ghcr-exporter/commit/b070a6d311acaa2fff984834144d0f88508e6101))
+* Update module github.com/gin-contrib/sse to v1.3.0 ([2cfe91b](https://github.com/d0ugal/ghcr-exporter/commit/2cfe91b65d85f1c591a312e90d80a24060dc6291))
+
 ## [2.13.85](https://github.com/d0ugal/ghcr-exporter/compare/v2.13.84...v2.13.85) (2026-12-29)
 
 
