@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -277,5 +278,67 @@ func TestGetOwnerPackagesPageCap(t *testing.T) {
 
 	if _, err := collector.getOwnerPackages(context.Background(), "acme"); err == nil {
 		t.Fatal("getOwnerPackages: want an error when pages never end")
+	}
+}
+
+// A package that is deleted must not keep its last values.
+func TestCollectOwnerPackagesDropsDeletedPackages(t *testing.T) {
+	names := []string{"kept", "deleted"}
+
+	mux := http.NewServeMux()
+	mux.HandleFunc("/users/acme/packages", func(w http.ResponseWriter, _ *http.Request) {
+		packages := []GHCRPackageResponse{}
+		for _, name := range names {
+			packages = append(packages, GHCRPackageResponse{Name: name})
+		}
+
+		_ = json.NewEncoder(w).Encode(packages)
+	})
+	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		if strings.HasSuffix(r.URL.Path, "/versions") {
+			_, _ = fmt.Fprint(w, `[{"id":1,"created_at":"2026-01-01T00:00:00Z","updated_at":"2026-01-01T00:00:00Z"}]`)
+			return
+		}
+
+		_, _ = fmt.Fprint(w, `{"version_count":1}`)
+	})
+
+	collector, registry := newFakeGitHubCollector(t, mux)
+	group := config.PackageGroup{Owner: "acme"}
+
+	collector.collectOwnerPackages(context.Background(), "acme", group)
+
+	if got := testutil.CollectAndCount(registry.PackageDownloadsGauge); got != 2 {
+		t.Fatalf("version series before = %d, want 2", got)
+	}
+
+	names = []string{"kept"}
+
+	collector.collectOwnerPackages(context.Background(), "acme", group)
+
+	for name, got := range map[string]int{
+		"versions":       testutil.CollectAndCount(registry.PackageDownloadsGauge),
+		"last published": testutil.CollectAndCount(registry.PackageLastPublishedGauge),
+	} {
+		if got != 1 {
+			t.Errorf("%s series after = %d, want 1", name, got)
+		}
+	}
+}
+
+// The download page is only decoded from gzip, so nothing else may be offered.
+func TestDownloadStatsOffersOnlyGzip(t *testing.T) {
+	var accepted string
+
+	server := httptest.NewServer(http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) {
+		accepted = r.Header.Get("Accept-Encoding")
+	}))
+	defer server.Close()
+
+	collector, _ := newFakeGitHubCollector(t, http.NotFoundHandler())
+	_, _ = collector.getPackageDownloadStats(context.Background(), "acme", "app", server.URL)
+
+	if accepted != "gzip" {
+		t.Errorf("Accept-Encoding = %q, want gzip", accepted)
 	}
 }

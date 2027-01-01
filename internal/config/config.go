@@ -156,11 +156,7 @@ func (c *Config) loadPackagesFromEnv() {
 		}
 
 		c.Packages = append(c.Packages, packageGroup)
-
-		fmt.Printf("Loaded package from env: owner=%s, repo=%s\n", owner, repo)
 	}
-
-	fmt.Printf("Total packages loaded: %d\n", len(c.Packages))
 }
 
 // Validate performs comprehensive validation of the configuration

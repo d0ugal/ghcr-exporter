@@ -11,8 +11,10 @@ import (
 	"log/slog"
 	"net/http"
 	"net/url"
+	"slices"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"ghcr-exporter/internal/config"
@@ -42,6 +44,9 @@ type GHCRCollector struct {
 	token      string
 	apiBaseURL string
 	retryDelay time.Duration
+
+	mu         sync.Mutex
+	discovered map[string][]string // package names last found for each owner
 }
 
 // GHCRPackageResponse represents the response from GHCR API
@@ -181,7 +186,7 @@ func (gc *GHCRCollector) collectSinglePackage(ctx context.Context, name string, 
 		return
 	}
 
-	slog.Info("Starting GHCR package metrics collection", "name", name, "owner", pkg.Owner, "repo", pkg.Repo)
+	slog.Debug("Starting GHCR package metrics collection", "name", name, "owner", pkg.Owner, "repo", pkg.Repo)
 
 	if collectorSpan != nil {
 		collectorSpan.AddEvent("collection_started",
@@ -260,7 +265,7 @@ func (gc *GHCRCollector) collectSinglePackage(ctx context.Context, name string, 
 		)
 	}
 
-	slog.Info("GHCR package metrics collection completed", "name", name, "duration", duration)
+	slog.Debug("GHCR package metrics collection completed", "name", name, "duration", duration)
 }
 
 // collectOwnerPackages discovers and collects metrics for all packages owned by the specified owner
@@ -288,7 +293,7 @@ func (gc *GHCRCollector) collectOwnerPackages(ctx context.Context, name string, 
 		spanCtx = ctx
 	}
 
-	slog.Info("Starting GHCR owner package discovery", "name", name, "owner", pkg.Owner)
+	slog.Debug("Starting GHCR owner package discovery", "name", name, "owner", pkg.Owner)
 
 	// Get all packages for the owner
 	discoveryStart := time.Now()
@@ -325,7 +330,9 @@ func (gc *GHCRCollector) collectOwnerPackages(ctx context.Context, name string, 
 		)
 	}
 
-	slog.Info("Discovered packages for owner", "name", name, "owner", pkg.Owner, "package_count", len(packages))
+	slog.Debug("Discovered packages for owner", "name", name, "owner", pkg.Owner, "package_count", len(packages))
+
+	gc.dropMissingPackages(pkg.Owner, packages)
 
 	// Collect metrics for each discovered package
 	successCount := 0
@@ -406,6 +413,37 @@ func (gc *GHCRCollector) collectOwnerPackages(ctx context.Context, name string, 
 		"duration", duration)
 }
 
+// dropMissingPackages removes the series of packages that were found for an
+// owner last time and have since been deleted or renamed.
+func (gc *GHCRCollector) dropMissingPackages(owner string, packages []GHCRPackageResponse) {
+	names := make([]string, 0, len(packages))
+	for _, pkg := range packages {
+		names = append(names, pkg.Name)
+	}
+
+	gc.mu.Lock()
+	defer gc.mu.Unlock()
+
+	for _, name := range gc.discovered[owner] {
+		if slices.Contains(names, name) {
+			continue
+		}
+
+		slog.Info("Package no longer exists", "owner", owner, "package", name)
+
+		labels := prometheus.Labels{"owner": owner, "repo": name}
+		gc.metrics.PackageDownloadsGauge.Delete(labels)
+		gc.metrics.PackageDownloadStatsGauge.Delete(labels)
+		gc.metrics.PackageLastPublishedGauge.Delete(labels)
+	}
+
+	if gc.discovered == nil {
+		gc.discovered = map[string][]string{}
+	}
+
+	gc.discovered[owner] = names
+}
+
 func (gc *GHCRCollector) collectPackageMetrics(ctx context.Context, repo string, pkg config.PackageGroup) error {
 	tracer := gc.app.GetTracer()
 
@@ -427,7 +465,7 @@ func (gc *GHCRCollector) collectPackageMetrics(ctx context.Context, repo string,
 		spanCtx = ctx
 	}
 
-	slog.Info("Collecting metrics for package",
+	slog.Debug("Collecting metrics for package",
 		"owner", pkg.Owner,
 		"repo", pkg.Repo,
 		"package", pkg.Repo)
@@ -941,7 +979,7 @@ func (gc *GHCRCollector) updatePackageMetrics(ctx context.Context, pkg config.Pa
 		)
 	}
 
-	slog.Info("Updated package metrics",
+	slog.Debug("Updated package metrics",
 		"package", pkg.Repo,
 		"version_count", packageInfo.VersionCount,
 		"download_count", downloadCount,
@@ -1014,7 +1052,7 @@ func (gc *GHCRCollector) retryWithBackoff(ctx context.Context, operation func() 
 // so it holds for nested names and for packages linked to a repository named
 // differently, or to none.
 func (gc *GHCRCollector) getPackageDownloadStats(ctx context.Context, owner, packageName, packageURL string) (int64, error) {
-	slog.Info("Starting download statistics collection", "owner", owner, "package", packageName)
+	slog.Debug("Starting download statistics collection", "owner", owner, "package", packageName)
 
 	if packageURL == "" {
 		return 0, fmt.Errorf("package has no html_url")
@@ -1033,7 +1071,7 @@ func (gc *GHCRCollector) getPackageDownloadStats(ctx context.Context, owner, pac
 	req.Header.Set("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
 	req.Header.Set("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7")
 	req.Header.Set("Accept-Language", "en-US,en;q=0.9")
-	req.Header.Set("Accept-Encoding", "gzip, deflate, br")
+	req.Header.Set("Accept-Encoding", "gzip") // the only encoding decoded below
 	req.Header.Set("DNT", "1")
 	req.Header.Set("Connection", "keep-alive")
 	req.Header.Set("Upgrade-Insecure-Requests", "1")
@@ -1176,7 +1214,7 @@ func (gc *GHCRCollector) getPackageDownloadStats(ctx context.Context, owner, pac
 		return 0, fmt.Errorf("failed to parse download count %s: %w", title, err)
 	}
 
-	slog.Info("Successfully extracted download statistics", "owner", owner, "package", packageName, "download_count", downloadCount, "raw_title", title)
+	slog.Debug("Successfully extracted download statistics", "owner", owner, "package", packageName, "download_count", downloadCount, "raw_title", title)
 
 	return downloadCount, nil
 }
@@ -1189,7 +1227,7 @@ const maxOwnerPackagePages = 100
 
 // getOwnerPackages retrieves all packages for a given owner, every page of them
 func (gc *GHCRCollector) getOwnerPackages(ctx context.Context, owner string) ([]GHCRPackageResponse, error) {
-	slog.Info("Getting packages for owner", "owner", owner)
+	slog.Debug("Getting packages for owner", "owner", owner)
 
 	var packages []GHCRPackageResponse
 
@@ -1202,7 +1240,7 @@ func (gc *GHCRCollector) getOwnerPackages(ctx context.Context, owner string) ([]
 		packages = append(packages, pagePackages...)
 
 		if len(pagePackages) < ownerPackagesPerPage {
-			slog.Info("Retrieved packages for owner", "owner", owner, "package_count", len(packages))
+			slog.Debug("Retrieved packages for owner", "owner", owner, "package_count", len(packages))
 
 			return packages, nil
 		}
